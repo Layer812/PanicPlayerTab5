@@ -1,0 +1,37 @@
+SOURCE PUBLICATION STATUS / PROVENANCE
+Updated: 2026-12-18 JST
+Repository: Layer812/PanicPlayerTab5 (main)
+This text is deliberately candid: "all sources on Git" is not true until the missing assets in section B are present.
+
+A. ALREADY PUBLISHED
+- Tab5 player R5Y: overlays/src/* (6 code files), overlays/components/px68k/x68k/* (3 code files).
+- X68K common emulator/source: pinned Git submodule X68KTab5. Use git clone --recurse-submodules; do not vendor unauthorized third-party binaries.
+- Source reconstruction: RUN_THIS_BUILD_PUBLIC_SOURCE.cmd, scripts/build_from_source.py, SHA256_MANIFEST.json, SOURCE_PROVENANCE.md.
+- Web player source, tests and tools: separate Layer812/PanicPlayerWeb repository. This is not a submodule of Tab5.
+- PANIC documentation and notices: docs/ and README.
+- Released DENKO1.PAN sample is a binary PAN, not an editable creative source.
+
+B. NOT YET PROVEN TO BE IN THIS GIT REVISION
+- R34 BUILD_R34.py, launcher and 15 scenery, 15 foreground pole, 13 crossing, 4 Denko poses, interior PNG CEL authoring inputs.
+- R35 BUILD_R35.py, launcher and original R34 converted CEL/PAL/FM data.
+- All original R24 FM data (train.zmd, passing.zse, passingv.zmv) and/or the complete reproducible source MML+sound generation chain.
+- Exact local R35 output/hash and its relationship to Web-hosted pan/denkotrn.pan.
+- The R11-R33 experimental sources and historical images. They exist in prior working ZIPs; not all are canonical.
+- Source distributions of third-party panicCreationKit/PANIC.X/Z-MUSIC are NOT copied into this repo by default (copyright and provenance).
+
+C. ARCHIVE NAMES RECOVERED FROM CONVERSATION
+DenkoR34_MaskedLayers_FIX1.zip
+  RUN_THIS_R34_MASKED_CEL_FIX.cmd
+  DENKO_R34_MASKED_CEL_FIX/tools/BUILD_R34.py
+  DENKO_R34_MASKED_CEL_FIX/assets/...
+  DENKO_R34_MASKED_CEL_FIX/README_JP.txt
+DenkoR35_ScheduleFix.zip
+  RUN_THIS_R35_SCHEDULE_FIX.cmd
+  DENKO_R35_FIX_SCHEDULE_NATIVE/BUILD_R35.py
+  DENKO_R35_FIX_SCHEDULE_NATIVE/README_JP.txt
+DenkoR31_LayeredExpressions.zip (intermediate reusable transparent layers)
+DenkoR29_RealTransparentLayers.zip (user-submitted transparent character/source assets)
+DenkoR24_Crossing_NormalTempo.zip (FM MML generation patch, earlier dependent outputs needed)
+
+D. OPEN PUBLICATION STEP
+Copy only approved source/media from the above archives into denko_train/source/, preserve authorship/source manifest and SHA. Do not write that the source is complete until a fresh clone can generate the same R35 PAN without manually extracting unpublished archives. See denko_train/TODO.txt.

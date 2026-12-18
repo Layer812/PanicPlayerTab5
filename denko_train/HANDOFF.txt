@@ -1,0 +1,49 @@
+DENKO TRAIN — IMPLEMENTATION HANDOFF / SOURCE AND FEATURES
+Updated: 2026-12-18 JST
+Original PANIC X68000 project: "デンコの車窓", output name denkotrn.pan.
+This is the creative PAN, NOT the Tab5 emulator.
+
+INPUTS / VERSION STRUCTURE
+- Original train cabin sound and crossing alarm were supplied as recordings, used in early PCM-to-FM synthesis experiments.
+- R11: around 60 quiet and 13 crossing picture CELs, sound, and runtime scheduling, originally ~4MB.
+- R13: 15 quiet CELs and crossing image reuse reduced PAN to 1,320,668 bytes; user confirmed real Web display 95 different images over 47.7 seconds (diagnostic on 2026-11-03).
+- R15-24: FM conversion attempts and corrections. Earlier drum-like sound or missing crossing audio must NOT be treated as solved by source inspection alone. R21 established continuing train loop & smoother crossing image; R22 doubled visual speed, R23 restored train-audio cadence, R24 repaired crossing-audio duration, but crossing audio later regressed/vanished.
+- R25-28: blink/distant poles/seat fixes and attempted frame subset changed; resulted in head/seat mask artifacts, do not adopt as protected final appearance.
+- R29-31: user contributed high-resolution scene/interior/Denko images and expression masks. Real transparent PNG converted. Layers: scenery, near pole, crossing, interior, Denko. R31 Web playback showed black window despite intact foreground.
+- R32: smile hold target 12 seconds; blink ~0.09s.
+- R33: G0 rear-image compositing attempted, black window remained.
+- R34: corrected a_enc transparency. Writing palette index 0 to GVRAM DESTROYS what is underneath; instead, source code uses masked delta-write modes ($1E/$20 for unchanged rows, $22 for modified pixels), with opaque rows using normal compression. Software decode/overlay test with 3 different backgrounds passed, no transparent pixel erased. PAN size observed 782,476 bytes. Actual Web execution halted after 5.65s at DOS/IOCS $FFF0.
+- R35: patch_asm of R34 source, 10 raw 68000 state writes were inside PANIC script and replaced by BSUB fg_set_0..3; 68000 routines moved behind EXIT. Source R35 uses all binary contents from completed R34, with no recompression. User confirmed visible crossing and audible crossing alarm after R35.
+
+RENDERING CONTRACT
+- Single active G0 display mode for R34/R35, two hidden/visible 256x256 screen pages (scroll SCL0 0 vs 256); do not require G1 to show the background, because R31 browser output had black scenery.
+- On hidden page: draw BG scenery (15 frames), draw near pole, optional independent crossing at one of 13 positions, apply foreground/seat/Denko selected pose as MASKED CEL (not naive palette-index-0 CEL), then swap SCL0.
+- Backdrop image movement continues while crossing is on screen, avoiding poles jumping backwards after a crossing. Do not duplicate a near pole if already in the back image.
+- Remote poles are left in scenery; efforts to erase them introduced artifacts. Preserve foreground pole independently. Avoid sudden loop seam (the original odd-numbered frames q001,q003,...,q029 from q000..q029 were explored).
+- Draw front seat cushion continuously beneath Denko, with correct layering; don't let Denko float or create a cutout around her shoulders/hair.
+
+EXPRESSIONS
+- Four source states: OPEN, BLINK (closed eyes ~0.09s), SMILE (>=10s, target ~12s), RAISE (one hand briefly raised ~1.5s). "Raise" is NOT hand-waving animation. Randomized triggers, avoid repeated rapid mechanical changes.
+- Hair, shoulders, face and skirt contours must not be regenerated from mask approximations. Use authorized/user-supplied transparency data.
+
+AUDIO AND RANDOMNESS
+- FM1-3 train cabin "clack/metal spring" sound, NOT a drum timbre.
+- FM4-6 crossing alarm; approach right/high pitch, recession left/lower pitch; continuous pitch shift, do not restart left/center/right three separate effects.
+- R22 2x VIDEO rate, train AUDIO cadence reverted to R21-like normal in R23. Do not globally multiply the FM tempo.
+- Crossing shown only while the alarm source passes; 13 images, no alternating light flash and no flashing arrows. Audio may continue briefly after the post has passed while receding.
+- First crossing random approximately within 1-60 seconds; later crossings 1-5 minutes.
+- Earlier PCM assets were removed to reduce PAN size and realize an all-FM soundtrack. Do not reinsert PCM without user authorization.
+
+REPRODUCTION BLOCKERS
+- Original R34 asset folder and R24 converted FM files are not presently part of the published Tab5 repo.
+- Original R35 ZIP is a DELTA PATCH; on its own it is NOT enough to build a PAN.
+- Even if the Web repository contains pan/denkotrn.pan, it has not been SHA-matched to the locally user-tested R35.
+- Exact release PAN checksum, exact original image provenance and full R24 wave-to-FM generation need final inventory.
+- Real physical Tab5 playback of the latest R35 creative PAN was not evidenced in the last exchange; refrain from asserting it.
+
+TEST / ACCEPTANCE
+(1) Build tools complete without error; output PANIC v1.38 header/length matches.
+(2) Web real 68000 guest runs at least 10 minutes without Unsupported DOS/IOCS, stale background, black window or renderer corruption.
+(3) Confirm blink, smile duration, raised hand and seat continuity during every layer transition.
+(4) Verify FM while driving, at crossing, and 1-5min random windows; verify true right-to-left and pitch drop by listening.
+(5) Compare visual and audio against user-approved R35, and only then publish replacement PAN or recommend deployment to Tab5.

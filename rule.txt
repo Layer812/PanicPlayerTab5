@@ -1,0 +1,21 @@
+PANIC PLAYER TAB5 / DENKO TRAIN — DEVELOPMENT RULES
+Updated: 2026-12-18 JST
+Owner repository: https://github.com/Layer812/PanicPlayerTab5
+Related: https://github.com/Layer812/PanicPlayerWeb
+Authoritative project handoff: ./panic.txt and ./denko_train/HANDOFF.txt
+
+1. Preserve the original X68000 PANIC.X v1.38 execution model. The goal is a compact PAN player, not a generic X68000 emulator.
+2. Publish and maintain source, build scripts, the exact pinned dependency revisions, and reproducibility information. Never describe an untested build as hardware-verified.
+3. Read rule.txt, panic.txt, SOURCE_PROVENANCE.md, and denko_train/HANDOFF.txt at the beginning of a work session. Update panic.txt and denko_train/HANDOFF.txt before ending a development session.
+4. Never overwrite a previously hardware-approved release or PAN baseline while experimenting. Use a new revision/output folder. No force push and no silent changes to unrelated repositories/branches.
+5. Keep firmware, content, and rights separate. PANIC.X and Z-MUSIC remain third-party works subject to their original notices. The MIT or other license of new player code does not relicense old binaries or contributed media.
+6. Preserve artwork supplied by the user. Avoid modifying Denko's face, hair, shoulders, clothes or seat when changing the scenery; keep transparent masks and separate layers.
+7. Denko Train must use PANIC commands for compositing, scrolling, random events and partial animation. Do not revert to 15/30 full-screen precomposed frames unless explicitly requested.
+8. Correct visual order on the hidden G0 screen: scenery -> foreground pole -> crossing (if active) -> carriage/seat/Denko (selected pose). Swap visible display only after completion. Transparent CEL index 0 is NOT a masked write. Use R34's masked a_enc modes $1E/$20/$22.
+9. Protect FM allocations: train sound FM1-3; crossing alarm FM4-6. Train cadence should be normal (R21-type), visual scrolling approx 2x; crossing Doppler right/high -> left/low and continuous, not three sudden steps. Do not replace samples with a drum-like unapproved FM sound.
+10. Blink briefly, smile at least 10 seconds (R32/R35 target ~12 seconds), occasionally raise a hand rather than waving repeatedly.
+11. No repeated diagnostic-only runs or unnecessary user confirmation. Validate source and archive integrity locally; request one normal build/replay only when necessary. Reuse converted CEL/FM source, avoid needless re-encoding. Font/UI legibility is a standing requirement.
+12. Windows user workspace: F:\build\tmp, ESP-IDF G:\esp-idf-5.5.4, panicCreationKit typically G:\panicCreationKit. Do not assume Windows paths exist in another developer environment; make these configurable.
+13. Do not commit secrets, credentials, private assets, proprietary ROM images without explicit rights, arbitrary local firmware dumps, or unrelated user materials.
+14. For every claimed success include evidence category: source-only, host build, PANIC/PanicPlayerWeb guest execution, Tab5 hardware, or user audiovisual confirmation. Keep uncertainties visible.
+15. The Git repository is the long-lived handoff. New development assistants must use source and observed evidence, not guesses from conversation history.

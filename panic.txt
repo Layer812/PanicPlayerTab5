@@ -1,0 +1,53 @@
+PANIC PLAYER TAB5 — CANONICAL STATUS / DEVELOPMENT HANDOFF
+Updated: 2026-12-18 JST
+Repository: https://github.com/Layer812/PanicPlayerTab5
+Web player: https://github.com/Layer812/PanicPlayerWeb
+PAN creator: https://github.com/yagennankoz/panicCreationKit
+See rule.txt, SOURCE_PROVENANCE.md, denko_train/HANDOFF.txt, denko_train/TODO.txt.
+
+PROJECT SCOPE
+- Panic Player Tab5 replays original X68000 .PAN data through a PANIC.X 1.38 compatible environment on M5Stack Tab5 (ESP32-P4).
+- Independent Panic Player Web uses a real Musashi 68000 execution bridge; it has its own source/release cadence. Do not overwrite Web when modifying Tab5 without explicit request.
+- The new creative work "Denko on the Train" / denkotrn.pan is a PANIC animation, developed separately from the Tab5 player. Its full source dependencies and media licensing are tracked under denko_train/.
+
+CURRENT PUBLIC REPOSITORY AUDIT (2026-12-18)
+- Tab5-specific native sources: overlays/src/ (six R5Y files), overlays/components/px68k/x68k/ (three PX68K-derived files).
+- Common X68000 emulation base: Git submodule X68KTab5, pinned, NOT duplicated as plain files.
+- Build entry: RUN_THIS_BUILD_PUBLIC_SOURCE.cmd -> scripts/build_from_source.py.
+- Original recorded FIX4 integrated build completed 1,275 steps in Windows ESP-IDF 5.5.4; app partition size check passed. That does not prove the Git HEAD was reflashed or identical to the previously tested R5Y binary.
+- M5Burner share code in README: nsDMO5hHzVw4nB1U (verify live availability separately).
+- GitHub source tree on 2026-12-18 had the R5Y source+submodule and sample DENKO1.PAN. It did not include editable denkotrn R34/R35 project source or imagery.
+- Public Web tree included pan/denkotrn.pan (binary) but its identity with user-confirmed R35 is NOT verified here. Do not claim it is the exact released R35 without hash comparison.
+
+DENKO TRAIN — LATEST OBSERVED STATE (2026-11-09 USER FEEDBACK)
+- R34 source: masked-CEL layer compositor solves a prior completely black window in software CEL decode and presents scenery/pole/crossing/foreground as separate CELs. It built a PAN read and displayed 30 visible samples, then actual Web playback stopped after ~5.65s (unsupported DOS/IOCS $FFF0 at PC $00015372).
+- R35 source: corrects ten raw 68000 move.w assignments in the PANIC schedule by using BSUB fg_set_N, with native instruction handlers after EXIT.
+- Following R35 delivery, the user confirmed crossing was present and its FM alarm sounded ("ありました", "なりました"). The conversation does not contain a final R35 SHA, post-fix diagnostic JSON, long-run stability proof, or Tab5 hardware verification for this specific PAN. Treat as user audiovisual success, not all-platform certification.
+- The user announced public release of Panic Player Tab5 and the Denko comic "四者面談" on 2026-11-09.
+- Bonus comic denkoex1.webp was published to main (commit aea6ce4e51ceefc0dd1ee38ad01ae4534cf9ab78), with Japanese/English README links.
+
+DEVELOPMENT DIRECTION
+A. Keep R35's audiovisual baseline safe. Reproduce binary and SHA with exact input assets before replacing the publicly accessible PAN.
+B. Make Denko Train build self-contained: check in source scripts (R34/R35), original/derived PNG layers where redistribution is authorized, soundtrack source MML, palette/manifest, tool version pin, build commands, and binary hash evidence.
+C. Fix any remaining false transparency in emitted CEL by testing the actual masked writes and full guest playback.
+D. Verify FM cross alarm, Doppler direction, train-cabin metal/wheel sound (not percussion), natural pan, and realistic volume independently from scene scrolling cadence.
+E. Verify random first crossing within approximately 1-60s, subsequent crossings 1-5min, 13 moving crossing positions, no flashing arrows or crossing lamps, scenery flow right->left.
+F. Confirm animations: open eyes, 90ms blink, smiling >=10 seconds (~12s), hand raised ~1.5s, varied non-mechanical timing, no pose jumping.
+G. Test long-run replay, resource use, PAN sizes, first startup and Back/Repeat controls on Web and Tab5 separately.
+H. Maintain rights/attribution. panicCreationKit belongs to yagennankoz; do not copy its upstream tree as our own. Keep links and pinned versions.
+
+REPRODUCE TAB5 (CURRENT PUBLIC SOURCE)
+git clone --recurse-submodules https://github.com/Layer812/PanicPlayerTab5.git
+cd PanicPlayerTab5
+RUN_THIS_BUILD_PUBLIC_SOURCE.cmd
+Build writes to an isolated F:\build\tmp path; does NOT flash hardware. Requirements: ESP-IDF 5.5.4 on Windows, project-pinned X68KTab5 submodule, tools noted in scripts/build_from_source.py.
+
+REPRODUCE DENKO TRAIN (LEGACY R35, SEE SOURCE STATUS)
+- Requires the full R34 converted output (denkotrn.s, denkotrn.json, all referenced CEL/PAL/FM payload) plus R35 scripts and panicCreationKit.
+- Original command: RUN_THIS_R35_SCHEDULE_FIX.cmd in F:\build\tmp.
+- Expected output: F:\build\tmp\PAN_OUTPUT_R35\denkotrn.pan.
+- From source-only R34, also need R24 FM assets to make the original output. Missing assets are never silently guessed.
+- See denko_train/HANDOFF.txt and denko_train/SOURCE_STATUS.txt for source/import status.
+
+ON EACH DEVELOPMENT TURN
+Read relevant source, edit only owned scope, report exact Git commit/changed files, actual test evidence vs unverified, known defects, and next action. Keep this file fresh.

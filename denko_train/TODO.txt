@@ -1,0 +1,19 @@
+DENKO TRAIN / PANIC TAB5 — NEXT ACTIONS
+Updated 2026-12-18 JST
+Priority codes: P0 release blocking, P1 implementation, P2 improvements.
+
+P0 [open] Publish R34 full source and authorized media plus R35 patch as regular source files. Current public tree contains R5Y firmware sources but NOT these editable Denko Train inputs. Preserve source ZIPs, hashes and local paths. See SOURCE_STATUS.txt.
+P0 [open] Locate/restore complete F:\build\tmp\PAN_OUTPUT_R24 (or equivalent signed sound artifacts: train.zmd, passing.zse, passingv.zmv), F:\build\tmp\PAN_OUTPUT_R34 and actual R35 PAN output. No synthetic replacement of original FM as "same sound".
+P0 [open] Hash user-approved R35 denkotrn.pan and compare to PanicPlayerWeb/pan/denkotrn.pan; record exact version and release publication decision.
+P0 [open] Rebuild from checked-in assets without mutable preconverted local state; ensure total executable source provenance and rights for every binary.
+P1 [open] Validate 10min real guest playback and subsequent crossings; R34 stopped at 5.65s, R35 user confirmed sound and graphics but long-run log is absent.
+P1 [open] Confirm loudness, metallic train sound (not drum), FM1..3 vs FM4..6, Doppler smoothness and right-to-left sound pan, 3.25s video crossing vs ~6.5s receding sound.
+P1 [open] Check first crossing 1..60s, subsequent crossings 1..5min runtime, not a fixed seed replay; correct screen transition at event start/end.
+P1 [open] Check blinking (~90ms), smile 12s, raised hand ~1.5s; make sure normal face resumes without corrupting seat or window.
+P1 [open] Verify G0 masked CEL index-0 semantics and behavior on BOTH Web and physical Tab5.
+P1 [open] Update README source/documentation index for latest creative PAN build; keep M5Burner and published player release claims distinct from source-only status.
+P2 [candidate] Reduce CEL footprint with independent foreground objects, delta sprites and palette reuse; protect original composition and avoid flickering/edge garbage.
+P2 [candidate] Add reproducible checks of header/PAN size/SHA and CI build from committed media; no diagnostic-only user sessions.
+P2 [candidate] Archive versioned inputs R11→R35 and explain which are reference-only, experimental or approved.
+
+Never mark an item done without version, commit and concrete evidence. Update this file with each meaningful development change.
