@@ -1,22 +1,30 @@
-Source mirror and import
-========================
-This folder tracks the creative Denko Train .PAN project. The original player
-firmware lives in overlays/ plus pinned X68KTab5 submodule.
+Denko Train R34 / R35 — source layout
+=====================================
+Latest authoring scripts are kept in the EXACT original ZIP layout:
+  r34/DENKO_R34_MASKED_CEL_FIX/tools/BUILD_R34.py
+  r34/DENKO_R34_MASKED_CEL_FIX/assets/*.png  (not uploaded yet)
+  r34/RUN_THIS_R34_MASKED_CEL_FIX.cmd
+  r35/DENKO_R35_FIX_SCHEDULE_NATIVE/BUILD_R35.py
+  r35/RUN_THIS_R35_SCHEDULE_FIX.cmd
 
-The latest R35 script is mirrored verbatim at source/r35/BUILD_R35.py.
-Its original R35 ZIP wrapper assumes a sibling PAN_OUTPUT_R34 folder. Do not
-mistake this delta for a standalone complete R35 build.
+R34 tool script uses parent.parent/assets, so retaining the tools/ and
+assets/ directory relationship is essential. The code files now committed
+were byte-checked against the original ZIP Git blob SHA.
 
-To restore the missing legacy source/assets from Windows archives into a clone:
+Build prerequisites:
+ - G:\panicCreationKit (or configurable equivalent) and its Python runtime
+ - R24 converted FM files in F:\build\tmp\PAN_OUTPUT_R24
+ - All R34 PNG assets in DENKO_R34_MASKED_CEL_FIX/assets
+
+From F:\build\tmp (once all sources and assets are copied):
+  RUN_THIS_R34_MASKED_CEL_FIX.cmd
+  RUN_THIS_R35_SCHEDULE_FIX.cmd
+
+To import archives into a Git clone (not automatically published):
   python denko_train/import_legacy_sources.py --archive-dir F:\build\tmp
+  git add denko_train/source denko_train/SOURCE_IMPORT_MANIFEST.json
+  git commit -m "source: import Denko Train authoring assets"
+  git push origin main
 
-The importer checks paths and preserves identical existing files; it refuses
-to overwrite modified bytes. Review media rights and the generated
-denko_train/SOURCE_IMPORT_MANIFEST.json before ordinary git add/commit/push.
-This step does NOT occur just because the importer source is committed.
-No force push, no flash and no input file mutation.
-
-For a correct end-to-end reproduction also recover the complete R24 FM binaries
-from PAN_OUTPUT_R24 and compare the newly generated R35 PAN SHA with the user's
-verified R35 binary. These files are not included by the importer unless
-present in its named ZIP inputs. See SOURCE_STATUS.txt and TODO.txt.
+No command above flashes Tab5 or changes existing PAN_OUTPUT_R24/R34.
+Review provenance and media redistribution rights before committing.
