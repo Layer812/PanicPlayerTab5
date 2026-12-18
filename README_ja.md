@@ -88,6 +88,13 @@ V1.38付属ドキュメントによると、
 古いHDD、MO、CD-RなどにPANICデータが残っていたら、ぜひpanicplayerで再生してみてください。  
 もし動かないデータがあれば、再現方法やログと一緒に知らせていただけると助かります。
 
+
+## 開発ソース・引き継ぎ（2026年12月18日）
+
+他の開発ツールで作業を継続する場合は、[開発規約](rule.txt)、[現状](panic.txt)、[デンコの車窓の技術引き継ぎ](denko_train/HANDOFF.txt)、[今後の作業](denko_train/TODO.txt)、[ソース掲載状況](denko_train/SOURCE_STATUS.txt)を読んでください。
+
+Tab5本体の固有ソースは `overlays/`、共通のX68000基盤は `X68KTab5` サブモジュールです。デンコの車窓のR23/R24/R34/R35制作コードは `denko_train/source/` に掲載しています。ただし、編集用PNG素材とR24のFM変換済みファイルはまだGitにすべてはそろっていません。**GitからのR35完全再ビルドは未成立**です。
+
 ## ソースコード
 
 PanicPlayerTab5固有のR5Yソースは [overlays/src](overlays/src) に公開しています。共通X68000基盤は固定コミットの [X68K Tab](https://github.com/Layer812/X68KTab5) サブモジュールを利用し、PX68K由来のR5Y変更は [overlays/components/px68k](overlays/components/px68k) にあります。[ソースの出自・ハッシュ](SOURCE_PROVENANCE.md) を参照してください。

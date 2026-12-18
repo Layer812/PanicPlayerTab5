@@ -91,6 +91,13 @@ If you find a PAN file that does not work, a reproduction description and serial
 - **R5Y**: PAN playback and the palette correction have been confirmed on an M5Stack Tab5.
 - First-time 256×256 display recovery and replay of another PAN selection in the same session are supported.
 
+
+## Developer source and handoff (December 18, 2026)
+
+For development in another tool, start with [development rules](rule.txt), [current status](panic.txt), [Denko Train technical handoff](denko_train/HANDOFF.txt), [remaining tasks](denko_train/TODO.txt), and [source publication inventory](denko_train/SOURCE_STATUS.txt).
+
+The Tab5-specific code is in `overlays/` and the common X68000 base is the pinned `X68KTab5` submodule. The Denko Train R23/R24/R34/R35 Python build code is under `denko_train/source/`. Some editable PNG and precompiled R24 FM input assets are **not yet in Git**, so a complete standalone rebuild of R35 from Git alone is not yet verified.
+
 ## Source Code
 
 R5Y-specific PanicPlayerTab5 sources are available in [overlays/src](overlays/src). The shared X68000 base is the pinned [X68K Tab](https://github.com/Layer812/X68KTab5) Git submodule. The PX68K-derived R5Y changes are in [overlays/components/px68k](overlays/components/px68k). See [source provenance and hashes](SOURCE_PROVENANCE.md).

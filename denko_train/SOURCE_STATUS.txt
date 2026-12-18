@@ -1,37 +1,52 @@
 SOURCE PUBLICATION STATUS / PROVENANCE
 Updated: 2026-12-18 JST
-Repository: Layer812/PanicPlayerTab5 (main)
-This text is deliberately candid: "all sources on Git" is not true until the missing assets in section B are present.
+Repository: Layer812/PanicPlayerTab5, main
+Do NOT claim standalone reproducibility until section B is closed.
 
-A. ALREADY PUBLISHED
-- Tab5 player R5Y: overlays/src/* (6 code files), overlays/components/px68k/x68k/* (3 code files).
-- X68K common emulator/source: pinned Git submodule X68KTab5. Use git clone --recurse-submodules; do not vendor unauthorized third-party binaries.
-- Source reconstruction: RUN_THIS_BUILD_PUBLIC_SOURCE.cmd, scripts/build_from_source.py, SHA256_MANIFEST.json, SOURCE_PROVENANCE.md.
-- Web player source, tests and tools: separate Layer812/PanicPlayerWeb repository. This is not a submodule of Tab5.
-- PANIC documentation and notices: docs/ and README.
-- Released DENKO1.PAN sample is a binary PAN, not an editable creative source.
+A. PUBLISHED IN GIT AND VERIFIED AGAINST EARLIER SOURCE ZIP FILES
+- Tab5 player R5Y native overlays/src/ and overlays/components/px68k/x68k/, 9 source files, plus fixed X68KTab5 submodule for the common emulator source.
+- Native build: RUN_THIS_BUILD_PUBLIC_SOURCE.cmd, scripts/build_from_source.py, SHA256_MANIFEST.json, SOURCE_PROVENANCE.md.
+- Web counterpart is separately maintained in Layer812/PanicPlayerWeb (source/tests/tools/guest bridge).
+- Exact original Python source mirrored:
+  denko_train/source/r23/DENKO_R23_VISUAL2X_AUDIO1X_GAIN2X/tools/BUILD_R23.py
+    original Git blob SHA 94e69b83bb101a6d599093f48259660f3ea113ed
+  denko_train/source/r24/DENKO_R24_CROSSING_NORMAL_TEMPO/tools/BUILD_R24.py
+    original Git blob SHA bc5753b30e5fc51e92ec773bbec24d39bc1885a0
+  denko_train/source/r34/DENKO_R34_MASKED_CEL_FIX/tools/BUILD_R34.py
+    original Git blob SHA 1ca28e09b42b409968ae5189a1f0c49d4a2a1705
+  denko_train/source/r35/DENKO_R35_FIX_SCHEDULE_NATIVE/BUILD_R35.py
+    original Git blob SHA 54e5846939e13d6bb98838072bef13df35958313
+- R34/R35 original Windows CMD wrappers are included in source/r34 and source/r35.
+- denko_train/import_legacy_sources.py imports the original ZIP contents without modifying their bytes; produces SHA256 source manifest and does NOT push, flash or build.
 
-B. NOT YET PROVEN TO BE IN THIS GIT REVISION
-- R34 BUILD_R34.py, launcher and 15 scenery, 15 foreground pole, 13 crossing, 4 Denko poses, interior PNG CEL authoring inputs.
-- R35 BUILD_R35.py, launcher and original R34 converted CEL/PAL/FM data.
-- All original R24 FM data (train.zmd, passing.zse, passingv.zmv) and/or the complete reproducible source MML+sound generation chain.
-- Exact local R35 output/hash and its relationship to Web-hosted pan/denkotrn.pan.
-- The R11-R33 experimental sources and historical images. They exist in prior working ZIPs; not all are canonical.
-- Source distributions of third-party panicCreationKit/PANIC.X/Z-MUSIC are NOT copied into this repo by default (copyright and provenance).
+B. STILL NOT COMMITTED / NOT REBUILT FROM FRESH GIT CLONE
+- R34 256x256 editable PNG assets (15 scenery, 15 near-pole, 13 crossing, 4 Denko poses, INTERIOR), although they exist in DenkoR34_MaskedLayers_FIX1.zip.
+- R23 and R24 source MML for FM sound, and a few earlier scripts/image assets. These exist in the earlier ZIPs but have NOT all been uploaded to Git yet.
+- Exact precompiled R24 sound bytes (train.zmd, passing.zse, passingv.zmv) from successful F:\build\tmp\PAN_OUTPUT_R24. R34 copies those files unchanged.
+- Exact generated user-approved R35 PAN and its SHA256, or a demonstrated exact match to Web pan/denkotrn.pan.
+- Historical R11-R33 source/preview archives and all original supplied media; some may have additional redistribution requirements.
+- Copies of third-party panicCreationKit/PANIC.X/Z-MUSIC source/binaries must respect their independent rights; do not implicitly relicense.
 
-C. ARCHIVE NAMES RECOVERED FROM CONVERSATION
-DenkoR34_MaskedLayers_FIX1.zip
-  RUN_THIS_R34_MASKED_CEL_FIX.cmd
-  DENKO_R34_MASKED_CEL_FIX/tools/BUILD_R34.py
-  DENKO_R34_MASKED_CEL_FIX/assets/...
-  DENKO_R34_MASKED_CEL_FIX/README_JP.txt
-DenkoR35_ScheduleFix.zip
-  RUN_THIS_R35_SCHEDULE_FIX.cmd
-  DENKO_R35_FIX_SCHEDULE_NATIVE/BUILD_R35.py
-  DENKO_R35_FIX_SCHEDULE_NATIVE/README_JP.txt
-DenkoR31_LayeredExpressions.zip (intermediate reusable transparent layers)
-DenkoR29_RealTransparentLayers.zip (user-submitted transparent character/source assets)
-DenkoR24_Crossing_NormalTempo.zip (FM MML generation patch, earlier dependent outputs needed)
+C. AUTHORING ZIP LOCATIONS / IMPORT
+  DenkoR34_MaskedLayers_FIX1.zip
+  DenkoR35_ScheduleFix.zip
+  DenkoR31_LayeredExpressions.zip
+  DenkoR29_RealTransparentLayers.zip
+  DenkoR24_Crossing_NormalTempo.zip
+  DenkoR23_FIX1.zip
+  DENKO_TRAIN_R11_PAN_RUNTIME_RANDOM_SOURCE.zip
 
-D. OPEN PUBLICATION STEP
-Copy only approved source/media from the above archives into denko_train/source/, preserve authorship/source manifest and SHA. Do not write that the source is complete until a fresh clone can generate the same R35 PAN without manually extracting unpublished archives. See denko_train/TODO.txt.
+To import these into a local Git clone when the original ZIPs are present:
+  python denko_train/import_legacy_sources.py --archive-dir F:\build\tmp
+  git add denko_train/source denko_train/SOURCE_IMPORT_MANIFEST.json
+  git commit -m "source: add Denko Train artwork and FM authoring source"
+  git push origin main
+DO NOT run git push --force. Review copyright/media provenance.
+The importer uses the original ZIP folder layout. Mainline builder code is already published without requiring this import.
+
+D. ACCEPTANCE
+The label SOURCE COMPLETE only applies after:
+(1) required editable PNG + sound authoring inputs are present,
+(2) a fresh clone can make R34 and R35 with no unpublished local directory,
+(3) generated binary SHA matches a recorded, user-confirmed R35 PAN,
+(4) genuine Web/Tab5 playback evidence is properly recorded.

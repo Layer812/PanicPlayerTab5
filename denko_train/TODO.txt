@@ -2,7 +2,7 @@ DENKO TRAIN / PANIC TAB5 — NEXT ACTIONS
 Updated 2026-12-18 JST
 Priority codes: P0 release blocking, P1 implementation, P2 improvements.
 
-P0 [open] Publish R34 full source and authorized media plus R35 patch as regular source files. Current public tree contains R5Y firmware sources but NOT these editable Denko Train inputs. Preserve source ZIPs, hashes and local paths. See SOURCE_STATUS.txt.
+P0 [partial] R23/R24/R34/R35 exact Python builder source is committed (matching original Git blob hashes). Import authorized editable R34 PNG layers and MML/FM authoring data still missing from Git. See SOURCE_STATUS.txt.
 P0 [open] Locate/restore complete F:\build\tmp\PAN_OUTPUT_R24 (or equivalent signed sound artifacts: train.zmd, passing.zse, passingv.zmv), F:\build\tmp\PAN_OUTPUT_R34 and actual R35 PAN output. No synthetic replacement of original FM as "same sound".
 P0 [open] Hash user-approved R35 denkotrn.pan and compare to PanicPlayerWeb/pan/denkotrn.pan; record exact version and release publication decision.
 P0 [open] Rebuild from checked-in assets without mutable preconverted local state; ensure total executable source provenance and rights for every binary.
